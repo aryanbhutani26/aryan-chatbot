@@ -226,6 +226,17 @@ Responsible for displaying memory-related information if exposed in future versi
 No business logic is performed here; it only presents data received from the backend.
 
 ---
+## Polish the small things
+Small details create trust: 
+Add things like smooth streaming response. 
+Autoscrolling that does not jump, 
+Graceful loading states
+Helpful Empty States
+Natural typing indicators
+Responsive layouts
+Good Typographic and spacing
+Subtle animations that enhance, not distract
+Keyboard shortcuts and accessibility (ARIA labels, focus management)
 
 # Architectural Principles
 
