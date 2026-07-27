@@ -1,0 +1,163 @@
+@import "tailwindcss";
+
+/* ── WhatsApp Color Palette ─────────────────────────────────────────────────── */
+:root {
+  /* Primary greens */
+  --wa-green-primary: #075E54;
+  --wa-green-secondary: #128C7E;
+  --wa-green-light: #25D366;
+  --wa-green-teal: #00A884;
+
+  /* Chat backgrounds */
+  --wa-bg-chat: #ECE5DD;
+  --wa-bg-app: #F0F2F5;
+  --wa-bg-panel: #FFFFFF;
+  --wa-bg-header: #075E54;
+  --wa-bg-input: #F0F2F5;
+
+  /* Message bubbles */
+  --wa-bubble-outgoing: #DCF8C6;
+  --wa-bubble-incoming: #FFFFFF;
+
+  /* Text colors */
+  --wa-text-primary: #111B21;
+  --wa-text-secondary: #667781;
+  --wa-text-light: #FFFFFF;
+  --wa-text-timestamp: #667781;
+  --wa-text-header: #FFFFFF;
+
+  /* Borders */
+  --wa-border: #E9EDEF;
+  --wa-border-input: #CCD0D5;
+
+  /* WhatsApp wallpaper doodle overlay opacity */
+  --wa-wallpaper-opacity: 0.06;
+
+  /* Fonts */
+  --font-primary: 'Segoe UI', Helvetica, Arial, sans-serif;
+
+  /* Sizing */
+  --header-height: 60px;
+  --input-area-height: 62px;
+}
+
+/* ── Tailwind v4 Theme Tokens ───────────────────────────────────────────────── */
+@theme inline {
+  --color-wa-green-primary: var(--wa-green-primary);
+  --color-wa-green-secondary: var(--wa-green-secondary);
+  --color-wa-green-light: var(--wa-green-light);
+  --color-wa-green-teal: var(--wa-green-teal);
+  --color-wa-bg-chat: var(--wa-bg-chat);
+  --color-wa-bg-app: var(--wa-bg-app);
+  --color-wa-bg-panel: var(--wa-bg-panel);
+  --color-wa-bg-header: var(--wa-bg-header);
+  --color-wa-bg-input: var(--wa-bg-input);
+  --color-wa-bubble-outgoing: var(--wa-bubble-outgoing);
+  --color-wa-bubble-incoming: var(--wa-bubble-incoming);
+  --color-wa-text-primary: var(--wa-text-primary);
+  --color-wa-text-secondary: var(--wa-text-secondary);
+  --color-wa-text-light: var(--wa-text-light);
+  --color-wa-text-timestamp: var(--wa-text-timestamp);
+  --color-wa-text-header: var(--wa-text-header);
+  --color-wa-border: var(--wa-border);
+  --color-wa-border-input: var(--wa-border-input);
+  --font-sans: var(--font-primary);
+}
+
+/* ── Base Styles ────────────────────────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+  overflow: hidden;
+  font-family: var(--font-primary);
+  background-color: var(--wa-bg-app);
+  color: var(--wa-text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ── Scrollbar Styles ───────────────────────────────────────────────────────── */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+.scrollbar-thin {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0, 0, 0, 0.15) transparent;
+}
+.scrollbar-thin::-webkit-scrollbar {
+  width: 6px;
+}
+.scrollbar-thin::-webkit-scrollbar-track {
+  background: transparent;
+}
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background-color: rgba(0, 0, 0, 0.15);
+  border-radius: 3px;
+}
+
+/* ── WhatsApp Chat Wallpaper Pattern ────────────────────────────────────────── */
+.wa-chat-bg {
+  background-color: var(--wa-bg-chat);
+  background-image: url("data:image/svg+xml,%3Csvg width='200' height='200' viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23000' fill-opacity='0.04'%3E%3Ccircle cx='20' cy='20' r='3'/%3E%3Ccircle cx='60' cy='40' r='2'/%3E%3Ccircle cx='100' cy='20' r='2.5'/%3E%3Ccircle cx='140' cy='50' r='2'/%3E%3Ccircle cx='180' cy='30' r='3'/%3E%3Ccircle cx='40' cy='80' r='2'/%3E%3Ccircle cx='80' cy='70' r='2.5'/%3E%3Ccircle cx='120' cy='90' r='2'/%3E%3Ccircle cx='160' cy='80' r='3'/%3E%3Ccircle cx='30' cy='130' r='2.5'/%3E%3Ccircle cx='70' cy='120' r='2'/%3E%3Ccircle cx='110' cy='140' r='3'/%3E%3Ccircle cx='150' cy='130' r='2'/%3E%3Ccircle cx='190' cy='120' r='2.5'/%3E%3Ccircle cx='50' cy='170' r='2'/%3E%3Ccircle cx='90' cy='160' r='2.5'/%3E%3Ccircle cx='130' cy='180' r='2'/%3E%3Ccircle cx='170' cy='170' r='3'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* ── Typing indicator animation ─────────────────────────────────────────────── */
+@keyframes typing-dot {
+  0%, 60%, 100% {
+    opacity: 0.3;
+    transform: scale(0.8);
+  }
+  30% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.typing-dot {
+  animation: typing-dot 1.4s infinite ease-in-out;
+}
+.typing-dot:nth-child(2) {
+  animation-delay: 0.2s;
+}
+.typing-dot:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+/* ── Message tail (WhatsApp-style bubble tail) ──────────────────────────────── */
+.bubble-tail-outgoing::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: -8px;
+  width: 0;
+  height: 0;
+  border-left: 8px solid var(--wa-bubble-outgoing);
+  border-top: 6px solid var(--wa-bubble-outgoing);
+  border-right: 8px solid transparent;
+  border-bottom: 6px solid transparent;
+}
+
+.bubble-tail-incoming::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -8px;
+  width: 0;
+  height: 0;
+  border-right: 8px solid var(--wa-bubble-incoming);
+  border-top: 6px solid var(--wa-bubble-incoming);
+  border-left: 8px solid transparent;
+  border-bottom: 6px solid transparent;
+}
