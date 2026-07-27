@@ -2,7 +2,6 @@
 
 // ── ChatInput ──────────────────────────────────────────────────────────────────
 // WhatsApp-style bottom input bar with emoji, attachment, text field, and send/mic button.
-// Permanent bottom bar, matches WhatsApp mobile layout.
 
 import React, { useState, useRef, useCallback, useEffect } from "react";
 import { EmojiIcon, AttachIcon, SendIcon, MicIcon } from "@/components/icons/WhatsAppIcons";
@@ -22,7 +21,7 @@ export default function ChatInput({ onSend, disabled = false }: ChatInputProps) 
     const el = textareaRef.current;
     if (!el) return;
     el.style.height = "auto";
-    el.style.height = `${Math.min(el.scrollHeight, 120)}px`;
+    el.style.height = `${Math.min(el.scrollHeight, 100)}px`;
   }, []);
 
   useEffect(() => {
@@ -34,7 +33,6 @@ export default function ChatInput({ onSend, disabled = false }: ChatInputProps) 
     if (!trimmed || disabled) return;
     onSend(trimmed);
     setText("");
-    // Reset height
     if (textareaRef.current) {
       textareaRef.current.style.height = "auto";
     }
@@ -51,7 +49,8 @@ export default function ChatInput({ onSend, disabled = false }: ChatInputProps) 
   );
 
   return (
-    <div className="flex items-end gap-1.5 bg-wa-bg-input px-2 py-1.5 sm:px-3 sm:py-2 border-t border-wa-border z-10"
+    <div
+      className="flex items-end gap-1.5 bg-wa-bg-input px-2 py-1.5 sm:px-3 sm:py-2 border-t border-wa-border z-10"
       style={{ minHeight: "var(--input-area-height)" }}
     >
       {/* Emoji button */}
@@ -73,7 +72,7 @@ export default function ChatInput({ onSend, disabled = false }: ChatInputProps) 
       </button>
 
       {/* Text input */}
-      <div className="flex-1 bg-white rounded-3xl px-4 py-2 border border-wa-border shadow-sm min-h-[42px] flex items-center">
+      <div className="flex-1 bg-white rounded-3xl px-4 py-2.5 border border-wa-border-input min-h-[42px] flex items-center">
         <textarea
           ref={textareaRef}
           value={text}
@@ -82,7 +81,7 @@ export default function ChatInput({ onSend, disabled = false }: ChatInputProps) 
           placeholder="Type a message"
           rows={1}
           disabled={disabled}
-          className="w-full text-wa-text-primary text-[15px] leading-[20px] resize-none bg-transparent outline-none placeholder:text-wa-text-secondary/60 max-h-[120px] scrollbar-hide"
+          className="w-full text-wa-text-primary text-[15px] leading-[20px] resize-none bg-transparent outline-none placeholder:text-wa-text-secondary/60 max-h-[100px] scrollbar-hide"
           aria-label="Message input"
         />
       </div>

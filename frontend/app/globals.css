@@ -16,7 +16,7 @@
   --wa-bg-input: #F0F2F5;
 
   /* Message bubbles */
-  --wa-bubble-outgoing: #DCF8C6;
+  --wa-bubble-outgoing: #D9FDD3;
   --wa-bubble-incoming: #FFFFFF;
 
   /* Text colors */
@@ -160,4 +160,20 @@ html, body {
   border-top: 6px solid var(--wa-bubble-incoming);
   border-left: 8px solid transparent;
   border-bottom: 6px solid transparent;
+}
+
+/* ── Scroll-to-bottom button ────────────────────────────────────────────────── */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.scroll-bottom-btn {
+  animation: fadeInUp 0.2s ease-out;
 }

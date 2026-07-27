@@ -17,6 +17,7 @@ interface ChatState {
 
   // Actions
   sendMessage: (content: string) => Promise<void>;
+  loadMessages: (conversationId: string, messages: Message[]) => void;
   clearChat: () => void;
   setError: (error: string | null) => void;
 }
@@ -99,6 +100,16 @@ export const useChatStore = create<ChatState>((set, get) => ({
         error: err instanceof Error ? err.message : "Something went wrong",
       }));
     }
+  },
+
+  loadMessages: (conversationId: string, messages: Message[]) => {
+    set({
+      conversationId,
+      messages,
+      isTyping: false,
+      isSending: false,
+      error: null,
+    });
   },
 
   clearChat: () =>

@@ -119,3 +119,87 @@ export function CheckIcon({ className = "", size = 16 }: IconProps) {
     </svg>
   );
 }
+
+export function ComposeIcon({ className = "", size = 24 }: IconProps) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      width={size}
+      height={size}
+      className={className}
+      fill="currentColor"
+    >
+      <path d="M19.005 3.175H4.674C3.642 3.175 3 3.789 3 4.821V21.02l3.544-3.514h12.461c1.033 0 2.064-1.06 2.064-2.093V4.821c-.001-1.032-1.032-1.646-2.064-1.646zm-4.989 9.869H7.041V11.1h6.975v1.944zm3-4H7.041V7.1h9.975v1.944z" />
+    </svg>
+  );
+}
+
+export function TrashIcon({ className = "", size = 24 }: IconProps) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      width={size}
+      height={size}
+      className={className}
+      fill="currentColor"
+    >
+      <path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z" />
+    </svg>
+  );
+}
+
+export function CloseIcon({ className = "", size = 24 }: IconProps) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      width={size}
+      height={size}
+      className={className}
+      fill="currentColor"
+    >
+      <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z" />
+    </svg>
+  );
+}
+
+export function BrainIcon({ className = "", size = 24 }: IconProps) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      width={size}
+      height={size}
+      className={className}
+      fill="currentColor"
+    >
+      <path d="M12 2a7.5 7.5 0 0 0-7.5 7.5c0 2.5 1.5 4.8 3.5 6.2V22h8v-6.3c2-1.4 3.5-3.7 3.5-6.2A7.5 7.5 0 0 0 12 2zm0 2c1 0 1.8.2 2.5.6-.3.4-.5.9-.5 1.4v2c0 .6.2 1.1.5 1.5-.7.3-1.5.5-2.5.5s-1.8-.2-2.5-.5c.3-.4.5-.9.5-1.5v-2c0-.5.2-1 .5-1.4.7-.4 1.5-.6 2.5-.6zm-4 7.5c0-1.5.8-2.8 2-3.5v5.5H8v-2zm8 2h-2.5v-5.5c1.2.7 2 2 2 3.5v2zm-6 4v2h4v-2h-4z" />
+    </svg>
+  );
+}
+
+export function MirrorIcon({ className = "", size = 24 }: IconProps) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      width={size}
+      height={size}
+      className={className}
+      fill="currentColor"
+    >
+      <path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z" />
+    </svg>
+  );
+}
+
+export function ArrowDownIcon({ className = "", size = 24 }: IconProps) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      width={size}
+      height={size}
+      className={className}
+      fill="currentColor"
+    >
+      <path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6z" />
+    </svg>
+  );
+}

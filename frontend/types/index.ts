@@ -34,3 +34,32 @@ export interface StreamToken {
   conversation_id?: string;
   error?: string;
 }
+
+// ── Memory types ───────────────────────────────────────────────────────────────
+
+export interface Memory {
+  id: string;
+  category: string;
+  content: string;
+  importance: number;
+  created_at: string;
+  updated_at: string;
+  last_referenced_at: string | null;
+}
+
+// ── Reflection types ───────────────────────────────────────────────────────────
+
+export interface Reflection {
+  id: string;
+  summary: string;
+  generated_at: string;
+}
+
+// ── Health types ───────────────────────────────────────────────────────────────
+
+export interface HealthStatus {
+  status: "healthy" | "degraded";
+  database: boolean | null;
+  vectorstore: boolean | null;
+  llm: boolean | null;
+}
