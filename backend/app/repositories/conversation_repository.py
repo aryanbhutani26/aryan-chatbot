@@ -11,7 +11,7 @@ the repository never opens its own session.
 import uuid
 from datetime import datetime, timezone
 
-from sqlalchemy import select, update
+from sqlalchemy import func, select, update
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
@@ -168,6 +168,12 @@ class ConversationRepository:
         if conversation:
             conversation.updated_at = datetime.now(timezone.utc)
             await session.flush()
+
+    async def count(self, session: AsyncSession) -> int:
+        """Return the total number of conversations."""
+        stmt = select(func.count()).select_from(Conversation)
+        result = await session.execute(stmt)
+        return result.scalar_one() or 0
 
     async def delete(
         self,

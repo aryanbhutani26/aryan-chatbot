@@ -6,7 +6,7 @@ emotion arc, and safety event logs for debugging and monitoring.
 """
 
 import uuid
-from fastapi import APIRouter, Depends, HTTPException, status
+from fastapi import APIRouter, Depends, HTTPException, Query, status
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.api.dependencies.core import get_db
@@ -18,6 +18,38 @@ from app.repositories.timeline_repository import TimelineRepository
 from app.database.models import MemoryStatus
 
 router = APIRouter()
+
+
+@router.get(
+    "/conversations",
+    responses={500: {"model": ErrorResponse}},
+)
+async def list_conversations(
+    limit: int = Query(50, ge=1, le=200),
+    offset: int = Query(0, ge=0),
+    db: AsyncSession = Depends(get_db),
+):
+    """Return all conversations with key metadata for the admin panel."""
+    conv_repo = ConversationRepository()
+
+    conversations = await conv_repo.list_all(db, limit=limit, offset=offset)
+    total = await conv_repo.count(db)
+
+    return {
+        "total": total,
+        "conversations": [
+            {
+                "id": str(c.id),
+                "title": c.title,
+                "current_emotion": c.current_emotion,
+                "conversation_goal": c.conversation_goal,
+                "message_count": c.message_count or 0,
+                "created_at": c.created_at.isoformat(),
+                "updated_at": c.updated_at.isoformat(),
+            }
+            for c in conversations
+        ],
+    }
 
 
 @router.get(

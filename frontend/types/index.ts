@@ -104,3 +104,13 @@ export interface GraphInfo {
   edges: { source: string; target: string }[];
   config: Record<string, number | boolean>;
 }
+
+export interface DashboardConversation {
+  id: string;
+  title: string | null;
+  current_emotion: string | null;
+  conversation_goal: string | null;
+  message_count: number;
+  created_at: string;
+  updated_at: string;
+}

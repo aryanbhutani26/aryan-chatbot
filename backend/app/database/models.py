@@ -228,11 +228,7 @@ class Memory(Base):
 
     # ── Conflict resolution ──────────────────────────────────────────────────
     status: Mapped[MemoryStatus] = mapped_column(
-        Enum(
-            MemoryStatus,
-            name="memory_status",
-            values_callable=lambda x: [e.value for e in x],
-        ),
+        String(20),
         nullable=False,
         default=MemoryStatus.ACTIVE,
         index=True,
@@ -285,11 +281,7 @@ class Reflection(Base):
     )
     summary: Mapped[str] = mapped_column(Text, nullable=False)
     reflection_type: Mapped[ReflectionType] = mapped_column(
-        Enum(
-            ReflectionType,
-            name="reflection_type",
-            values_callable=lambda x: [e.value for e in x],
-        ),
+        String(20),
         nullable=False,
         default=ReflectionType.SUMMARY,
     )
