@@ -6,11 +6,12 @@
 // Desktop: centered column with max-width (WhatsApp Web style).
 // Mobile: full-screen edge-to-edge.
 
-import React, { useCallback } from "react";
+import React, { useCallback, useState } from "react";
 import { AnimatePresence } from "framer-motion";
 import ChatHeader from "@/components/ui/ChatHeader";
 import MessageList from "@/components/ui/MessageList";
 import ChatInput from "@/components/ui/ChatInput";
+import ConversationList from "@/components/ui/ConversationList";
 import { useChatStore } from "@/features/chat/store/useChatStore";
 
 export default function ChatPage() {
@@ -19,7 +20,10 @@ export default function ChatPage() {
   const isSending = useChatStore((s) => s.isSending);
   const error = useChatStore((s) => s.error);
   const sendMessage = useChatStore((s) => s.sendMessage);
+  const loadConversation = useChatStore((s) => s.loadConversation);
   const setError = useChatStore((s) => s.setError);
+
+  const [showConversations, setShowConversations] = useState(false);
 
   const handleSend = useCallback(
     (content: string) => {
@@ -28,12 +32,21 @@ export default function ChatPage() {
     [sendMessage]
   );
 
+  const handleSelectConversation = useCallback(
+    (conversationId: string) => {
+      loadConversation(conversationId);
+    },
+    [loadConversation]
+  );
+
   return (
     <main className="h-full flex items-center justify-center bg-wa-bg-app">
       {/* WhatsApp Web-style container: centered, maxed, full-height on mobile */}
-      <div className="w-full h-full lg:max-w-[900px] xl:max-w-[1050px] flex flex-col shadow-2xl lg:rounded-none overflow-hidden bg-wa-bg-panel">
+      <div className="relative w-full h-full lg:max-w-[900px] xl:max-w-[1050px] flex flex-col shadow-2xl lg:rounded-none overflow-hidden bg-wa-bg-panel">
         {/* Header */}
-        <ChatHeader />
+        <ChatHeader
+          onSearchClick={() => setShowConversations(true)}
+        />
 
         {/* Error banner */}
         <AnimatePresence>
@@ -56,6 +69,16 @@ export default function ChatPage() {
 
         {/* Input bar (permanent bottom) */}
         <ChatInput onSend={handleSend} disabled={isSending} />
+
+        {/* Conversation list overlay */}
+        <AnimatePresence>
+          {showConversations && (
+            <ConversationList
+              onSelect={handleSelectConversation}
+              onClose={() => setShowConversations(false)}
+            />
+          )}
+        </AnimatePresence>
       </div>
     </main>
   );

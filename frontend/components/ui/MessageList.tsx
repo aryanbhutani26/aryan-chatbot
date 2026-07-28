@@ -37,7 +37,7 @@ export default function MessageList({ messages, isTyping }: MessageListProps) {
   return (
     <div
       ref={containerRef}
-      className="flex-1 wa-chat-bg overflow-y-auto scrollbar-thin py-3"
+      className="flex-1 wa-chat-bg overflow-y-auto scrollbar-thin py-5"
     >
       {/* Date separator (simplified — single session view) */}
       <div className="flex justify-center mb-3 mt-1">

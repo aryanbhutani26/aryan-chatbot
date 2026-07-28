@@ -26,7 +26,7 @@ export default function MessageBubble({ message, showTail = false }: MessageBubb
       initial={{ opacity: 0, y: 8 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.2, ease: "easeOut" }}
-      className={`flex ${isUser ? "justify-end" : "justify-start"} px-[5%] sm:px-[8%] lg:px-[12%] mb-[2px]`}
+      className={`flex ${isUser ? "justify-end" : "justify-start"} px-[4%] sm:px-[6%] lg:px-[8%] mb-[3px]`}
     >
       <div
         className={`

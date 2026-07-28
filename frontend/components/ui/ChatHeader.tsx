@@ -9,9 +9,10 @@ import { SearchIcon, MenuIcon } from "@/components/icons/WhatsAppIcons";
 
 interface ChatHeaderProps {
   onMenuClick?: () => void;
+  onSearchClick?: () => void;
 }
 
-export default function ChatHeader({ onMenuClick }: ChatHeaderProps) {
+export default function ChatHeader({ onMenuClick, onSearchClick }: ChatHeaderProps) {
   return (
     <header className="flex items-center bg-wa-bg-header px-3 py-2 shadow-sm z-10 select-none"
       style={{ minHeight: "var(--header-height)" }}
@@ -38,6 +39,7 @@ export default function ChatHeader({ onMenuClick }: ChatHeaderProps) {
         <button
           type="button"
           aria-label="Search"
+          onClick={onSearchClick}
           className="p-1.5 rounded-full hover:bg-white/10 transition-colors cursor-pointer"
         >
           <SearchIcon className="text-wa-text-header opacity-80" size={20} />

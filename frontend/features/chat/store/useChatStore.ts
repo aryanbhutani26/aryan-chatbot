@@ -5,7 +5,7 @@
 import { create } from "zustand";
 import { v4 as uuidv4 } from "uuid";
 import type { Message } from "@/types";
-import { sendMessageStream } from "@/lib/api/client";
+import { sendMessageStream, fetchConversation } from "@/lib/api/client";
 
 interface ChatState {
   // Data
@@ -17,6 +17,7 @@ interface ChatState {
 
   // Actions
   sendMessage: (content: string) => Promise<void>;
+  loadConversation: (conversationId: string) => Promise<void>;
   clearChat: () => void;
   setError: (error: string | null) => void;
 }
@@ -98,6 +99,23 @@ export const useChatStore = create<ChatState>((set, get) => ({
         isSending: false,
         error: err instanceof Error ? err.message : "Something went wrong",
       }));
+    }
+  },
+
+  loadConversation: async (conversationId: string) => {
+    set({ isSending: true, error: null });
+    try {
+      const conversation = await fetchConversation(conversationId);
+      set({
+        messages: conversation.messages,
+        conversationId: conversation.id,
+        isSending: false,
+      });
+    } catch (err) {
+      set({
+        isSending: false,
+        error: err instanceof Error ? err.message : "Failed to load conversation",
+      });
     }
   },
 

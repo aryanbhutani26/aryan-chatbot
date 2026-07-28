@@ -34,3 +34,26 @@ export interface StreamToken {
   conversation_id?: string;
   error?: string;
 }
+
+export interface Memory {
+  id: string;
+  category: string;
+  content: string;
+  importance: number;
+  created_at: string;
+  updated_at: string;
+  last_referenced_at: string | null;
+}
+
+export interface Reflection {
+  id: string;
+  summary: string;
+  generated_at: string;
+}
+
+export interface HealthStatus {
+  status: string;
+  database?: boolean | null;
+  vectorstore?: boolean | null;
+  llm?: boolean | null;
+}
