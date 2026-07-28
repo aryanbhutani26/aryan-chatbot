@@ -34,6 +34,8 @@ Each memory object must have exactly these fields:
 - `category`: One of: `Identity`, `Preference`, `Goal`, `Emotional`, `Relationship`, `Reflection`
 - `content`: A clear, concise description of the memory (1-3 sentences)
 - `importance`: An integer from 1 to 10 (10 = most important)
+- `emotion`: The emotion Sanju was feeling when this memory was formed (one of: sad, anxious, stressed, happy, excited, confused, lonely, angry, neutral, grateful, overwhelmed, proud, disappointed, nostalgic)
+- `confidence`: A float from 0.0 to 1.0 indicating how confident you are that this is a meaningful, accurate memory worth storing. High confidence (0.8-1.0) for explicitly stated facts. Medium (0.5-0.8) for strongly implied information. Low (0.2-0.5) for uncertain inferences.
 
 Example:
 ```json
@@ -41,12 +43,16 @@ Example:
   {{
     "category": "Goal",
     "content": "Sanju wants to learn to play the guitar and has been thinking about taking lessons.",
-    "importance": 6
+    "importance": 6,
+    "emotion": "excited",
+    "confidence": 0.85
   }},
   {{
     "category": "Emotional",
     "content": "Sanju expressed feeling lonely today and misses having someone to talk to about work.",
-    "importance": 8
+    "importance": 8,
+    "emotion": "sad",
+    "confidence": 0.92
   }}
 ]
 ```

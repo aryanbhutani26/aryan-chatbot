@@ -10,7 +10,7 @@ from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.logging import get_logger
-from app.database.models import Reflection
+from app.database.models import Reflection, ReflectionType
 
 logger = get_logger(__name__)
 
@@ -23,9 +23,13 @@ class ReflectionRepository:
         session: AsyncSession,
         *,
         summary: str,
+        reflection_type: ReflectionType = ReflectionType.SUMMARY,
     ) -> Reflection:
         """Create and persist a new reflection."""
-        reflection = Reflection(summary=summary)
+        reflection = Reflection(
+            summary=summary,
+            reflection_type=reflection_type,
+        )
         session.add(reflection)
         await session.flush()
         await session.refresh(reflection)

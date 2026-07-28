@@ -1,11 +1,12 @@
 """
 SQLAlchemy ORM models for Project Sanju.
 
-Four entities:
-  - Conversation  — a single chat session
-  - Message       — an individual message within a conversation
-  - Memory        — a long-term memory extracted from conversations
-  - Reflection    — a periodic summary generated from memories
+Five entities:
+  - Conversation    — a single chat session
+  - Message         — an individual message within a conversation
+  - Memory          — a long-term memory extracted from conversations
+  - Reflection      — a periodic summary generated from memories
+  - TimelineEvent   — a significant life event extracted from conversations
 
 Rules:
   - All primary keys are UUIDs generated at the database level.
@@ -21,6 +22,7 @@ from datetime import datetime, timezone
 from sqlalchemy import (
     DateTime,
     Enum,
+    Float,
     ForeignKey,
     Integer,
     String,
@@ -54,6 +56,17 @@ class MemoryCategory(str, enum.Enum):
     REFLECTION = "Reflection"
 
 
+class MemoryStatus(str, enum.Enum):
+    ACTIVE = "active"
+    SUPERSEDED = "superseded"
+    ARCHIVED = "archived"
+
+
+class ReflectionType(str, enum.Enum):
+    SUMMARY = "summary"
+    INSIGHT = "insight"
+
+
 # ── Models ────────────────────────────────────────────────────────────────────
 
 
@@ -84,6 +97,27 @@ class Conversation(Base):
         default=_utcnow,
         onupdate=_utcnow,
         nullable=False,
+    )
+
+    # ── Emotional state tracking ─────────────────────────────────────────────
+    current_emotion: Mapped[str | None] = mapped_column(
+        String(50), nullable=True
+    )
+    emotion_updated_at: Mapped[datetime | None] = mapped_column(
+        DateTime(timezone=True), nullable=True
+    )
+
+    # ── Conversation goal ────────────────────────────────────────────────────
+    conversation_goal: Mapped[str | None] = mapped_column(
+        String(50), nullable=True
+    )
+    goal_determined_at: Mapped[datetime | None] = mapped_column(
+        DateTime(timezone=True), nullable=True
+    )
+
+    # ── Message counting (for Papa's habits) ─────────────────────────────────
+    message_count: Mapped[int] = mapped_column(
+        Integer, nullable=False, default=0
     )
 
     # Relationships
@@ -176,6 +210,41 @@ class Memory(Base):
         Uuid(as_uuid=True),
         nullable=True,
     )
+
+    # ── Emotional context ────────────────────────────────────────────────────
+    emotion: Mapped[str | None] = mapped_column(
+        String(50), nullable=True
+    )
+
+    # ── Confidence score ─────────────────────────────────────────────────────
+    confidence: Mapped[float] = mapped_column(
+        Float, nullable=False, default=0.8
+    )
+
+    # ── Memory decay ─────────────────────────────────────────────────────────
+    expires_at: Mapped[datetime | None] = mapped_column(
+        DateTime(timezone=True), nullable=True
+    )
+
+    # ── Conflict resolution ──────────────────────────────────────────────────
+    status: Mapped[MemoryStatus] = mapped_column(
+        Enum(
+            MemoryStatus,
+            name="memory_status",
+            values_callable=lambda x: [e.value for e in x],
+        ),
+        nullable=False,
+        default=MemoryStatus.ACTIVE,
+        index=True,
+    )
+    superseded_by: Mapped[uuid.UUID | None] = mapped_column(
+        Uuid(as_uuid=True),
+        ForeignKey("memories.id", ondelete="SET NULL"),
+        nullable=True,
+        index=True,
+    )
+
+    # ── Timestamps ───────────────────────────────────────────────────────────
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True),
         default=_utcnow,
@@ -195,13 +264,13 @@ class Memory(Base):
     def __repr__(self) -> str:
         return (
             f"<Memory id={self.id} category={self.category} "
-            f"importance={self.importance}>"
+            f"importance={self.importance} status={self.status}>"
         )
 
 
 class Reflection(Base):
     """
-    A periodic summary generated from a batch of recent memories.
+    A periodic summary or insight generated from a batch of recent memories.
 
     Reflections give Papa a high-level understanding of how Sanju
     has been doing over time, beyond individual conversation turns.
@@ -215,6 +284,15 @@ class Reflection(Base):
         default=uuid.uuid4,
     )
     summary: Mapped[str] = mapped_column(Text, nullable=False)
+    reflection_type: Mapped[ReflectionType] = mapped_column(
+        Enum(
+            ReflectionType,
+            name="reflection_type",
+            values_callable=lambda x: [e.value for e in x],
+        ),
+        nullable=False,
+        default=ReflectionType.SUMMARY,
+    )
     generated_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True),
         default=_utcnow,
@@ -222,4 +300,50 @@ class Reflection(Base):
     )
 
     def __repr__(self) -> str:
-        return f"<Reflection id={self.id} generated_at={self.generated_at}>"
+        return f"<Reflection id={self.id} type={self.reflection_type} generated_at={self.generated_at}>"
+
+
+class TimelineEvent(Base):
+    """
+    A significant event in Sanju's life extracted from conversations.
+    Forms a timeline of relationship and life milestones.
+    """
+
+    __tablename__ = "timeline_events"
+
+    id: Mapped[uuid.UUID] = mapped_column(
+        Uuid(as_uuid=True),
+        primary_key=True,
+        default=uuid.uuid4,
+    )
+    conversation_id: Mapped[uuid.UUID | None] = mapped_column(
+        Uuid(as_uuid=True),
+        ForeignKey("conversations.id", ondelete="SET NULL"),
+        nullable=True,
+        index=True,
+    )
+    event_type: Mapped[str] = mapped_column(
+        String(50), nullable=False, index=True
+    )
+    title: Mapped[str] = mapped_column(String(255), nullable=False)
+    description: Mapped[str] = mapped_column(Text, nullable=False)
+    person_involved: Mapped[str | None] = mapped_column(
+        String(100), nullable=True
+    )
+    event_date: Mapped[str | None] = mapped_column(
+        String(50), nullable=True
+    )
+    importance: Mapped[int] = mapped_column(
+        Integer, nullable=False, default=5
+    )
+    emotion: Mapped[str | None] = mapped_column(
+        String(50), nullable=True
+    )
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True),
+        default=_utcnow,
+        nullable=False,
+    )
+
+    def __repr__(self) -> str:
+        return f"<TimelineEvent id={self.id} type={self.event_type} title={self.title!r}>"

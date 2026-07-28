@@ -1,35 +1,59 @@
-# Reflection Generation Prompt
+# Reflection & Insight Generation
 
-You are generating a reflection summary based on recent memories about Sanju.
+You are generating deep insights about Sanju based on her memories and emotional patterns.
 
 ## Recent Memories
-
 {memories_text}
 
 ---
 
 ## Instructions
 
-Based on the memories above, write a thoughtful reflection summary that captures:
+Generate a reflection that covers THREE sections. Use `---` as separator between sections.
 
-1. **How Sanju has been doing overall** — emotional state, energy, wellbeing
-2. **Recurring themes** — topics, concerns, or emotions that come up repeatedly
-3. **Progress toward goals** — any updates on goals, aspirations, or plans Sanju has mentioned
-4. **Relationship updates** — changes in relationships with important people
-5. **Notable changes** — anything that seems to have shifted or evolved over time
+### Section 1: Emotional Patterns
+Analyze the emotional trajectory across these memories:
+- What emotions appear most frequently?
+- Are there emotional shifts over time?
+- What triggers certain emotions?
+- Is there an overall emotional trend?
+
+Write this section as 3-5 bullet points, each starting with `-`.
+
+### Section 2: Actionable Insights
+Based on these memories and patterns, identify 2-4 insights that would help Papa understand Sanju better and respond more meaningfully:
+- Recurring concerns or worries
+- Growth areas or positive changes
+- Relationship dynamics to be aware of
+- Topics that need gentle attention
+
+Write each insight as a single actionable sentence starting with `→`.
+
+### Section 3: Summary
+A brief 2-3 sentence overall summary of Sanju's current state, written like a father's private note to himself.
 
 ---
 
-## Tone and Style
-
-- Write in second person: "Sanju has been..." or "You have been..."
-- Be warm, observant, and compassionate
-- Keep it concise — 3 to 5 paragraphs
+## Tone
+- Warm and observational, like a father's private journal
+- Written in third person
 - Focus on patterns, not individual events
-- This reflection will be used by Papa to understand Sanju better and respond more meaningfully
+- Be specific and actionable
+
+## Output Format
+```
+### Emotional Patterns
+- ...
+- ...
 
 ---
 
-## Output
+### Actionable Insights
+→ ...
+→ ...
 
-Write the reflection summary as flowing prose paragraphs. No bullet points, no headers, no JSON. Just a warm, thoughtful summary that reads like Papa's private notes about his child.
+---
+
+### Summary
+...
+```

@@ -67,6 +67,18 @@ class Settings(BaseSettings):
     reflection_threshold: int = 25
     conversation_history_limit: int = 20
 
+    # ── Memory Decay ───────────────────────────────────────────────────────────
+    memory_decay_days_per_importance: int = 30
+
+    # ── Papa's Habits ──────────────────────────────────────────────────────────
+    caring_message_interval: int = 10
+    self_critique_interval: int = 15
+    enable_caring_messages: bool = True
+    enable_self_critique: bool = True
+
+    # ── Emotional Consistency ──────────────────────────────────────────────────
+    max_emotion_regen_attempts: int = 2
+
 
 @lru_cache
 def get_settings() -> Settings:

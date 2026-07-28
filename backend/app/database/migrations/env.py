@@ -23,6 +23,7 @@ from app.database.models import (  # noqa: F401 — side-effect imports register
     Memory,
     Message,
     Reflection,
+    TimelineEvent,
 )
 
 # Alembic config object — gives access to the .ini file values.

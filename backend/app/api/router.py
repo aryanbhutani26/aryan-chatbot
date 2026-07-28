@@ -26,3 +26,8 @@ api_router.include_router(chat_router, prefix="/chat", tags=["chat"])
 api_router.include_router(conversations_router, prefix="/conversations", tags=["conversations"])
 api_router.include_router(memories_router, prefix="/memories", tags=["memories"])
 api_router.include_router(reflections_router, prefix="/reflections", tags=["reflections"])
+
+# ── Developer dashboard ───────────────────────────────────────────────────────
+from app.api.routes.dashboard import router as dashboard_router
+
+api_router.include_router(dashboard_router, prefix="/dashboard", tags=["dashboard"])

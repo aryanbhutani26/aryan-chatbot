@@ -11,7 +11,7 @@ the repository never opens its own session.
 import uuid
 from datetime import datetime, timezone
 
-from sqlalchemy import select
+from sqlalchemy import select, update
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
@@ -34,7 +34,7 @@ class ConversationRepository:
         """Create and persist a new conversation."""
         conversation = Conversation(title=title, summary=summary)
         session.add(conversation)
-        await session.flush()  # assign id without committing
+        await session.flush()
         await session.refresh(conversation)
         logger.debug("conversation_created", conversation_id=str(conversation.id))
         return conversation
@@ -108,6 +108,55 @@ class ConversationRepository:
         await session.flush()
         await session.refresh(conversation)
         return conversation
+
+    async def update_emotion(
+        self,
+        session: AsyncSession,
+        conversation_id: uuid.UUID,
+        emotion: str,
+    ) -> None:
+        """Update the current emotion and its timestamp."""
+        now = datetime.now(timezone.utc)
+        stmt = (
+            update(Conversation)
+            .where(Conversation.id == conversation_id)
+            .values(current_emotion=emotion, emotion_updated_at=now)
+        )
+        await session.execute(stmt)
+        await session.flush()
+
+    async def update_goal(
+        self,
+        session: AsyncSession,
+        conversation_id: uuid.UUID,
+        goal: str,
+    ) -> None:
+        """Update the conversation goal and its timestamp."""
+        now = datetime.now(timezone.utc)
+        stmt = (
+            update(Conversation)
+            .where(Conversation.id == conversation_id)
+            .values(conversation_goal=goal, goal_determined_at=now)
+        )
+        await session.execute(stmt)
+        await session.flush()
+
+    async def increment_message_count(
+        self,
+        session: AsyncSession,
+        conversation_id: uuid.UUID,
+    ) -> int:
+        """
+        Increment the message count and return the new value.
+        """
+        conversation = await self.get_by_id(session, conversation_id)
+        if conversation is None:
+            return 0
+        conversation.message_count = (conversation.message_count or 0) + 1
+        conversation.updated_at = datetime.now(timezone.utc)
+        await session.flush()
+        await session.refresh(conversation)
+        return conversation.message_count
 
     async def touch(
         self,
